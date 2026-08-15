@@ -2,6 +2,8 @@ import streamlit as st
 import sys 
 import os
 
+from src.models import deletar_lancamento
+
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
 
 
@@ -48,8 +50,16 @@ st.subheader("📋 Lançamentos do Mês")
 
 lancamentos = listar_lancamentos()
 if lancamentos:
-    dados = [dict(l) for l in lancamentos]
-    st.dataframe(dados, use_container_width=True)
+    for l in lancamentos:
+         col1, col2, col3, col4, col5, col6 = st.columns(6)
+         col1.write(l["descricao"])
+         col2.write(f"R$ {l["valor"]:.2f}")
+         col3.write(l["tipo"])
+         col4.write(l["categoria"])
+         col5.write(l["data"])
+         if col6.button("Excluir", key=f"del_{l['id']}"):
+            deletar_lancamento(l["id"])
+            st.rerun()
 else:
     st.info("Nenhum lançamento cadastrado ainda.")
 
