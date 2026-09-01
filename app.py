@@ -1,16 +1,13 @@
 import streamlit as st
-import sys 
+import sys
 import os
-
-from src.models import deletar_lancamento
+from datetime import datetime
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
 
-
 from database import criar_tabelas
-from models import adicionar_lancamento, listar_lancamentos, resumo_mes
-from relatorios import grafico_por_categoria 
-from datetime import datetime
+from models import adicionar_lancamento, listar_lancamentos, resumo_mes, deletar_lancamento
+from relatorios import grafico_por_categoria
 
 
 criar_tabelas()
@@ -35,8 +32,11 @@ with st.form("form_lancamento"):
 st.divider()
 st.subheader("📊 Resumo do Mês")
 
-mes_atual = datetime.now().month
-ano_atual = datetime.now().year
+meses = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"]
+
+mes_nome = st.selectbox("Mês", meses, index=datetime.now().month - 1)
+mes_atual = meses.index(mes_nome) + 1
+ano_atual = st.number_input("Ano", min_value=2025, max_value=2050, value=datetime.now().year)
 
 resumo = resumo_mes(ano_atual, mes_atual)
 
