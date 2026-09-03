@@ -30,7 +30,23 @@ Projeto em construção — acompanhe o progresso nos commits.
 
 ## 📌 Como rodar
 
-Em breve — instruções serão adicionadas conforme o projeto avança.
+## 🌐 Acesse online
+
+O sistema está no ar e pode ser acessado sem instalar nada:
+
+👉 [Acessar o sistema](https://controle-financeiro-pequenos-negocios-jmxwjl9cghxhgink8xicev.streamlit.app/)
+
+## 📌 Como rodar localmente
+
+1. Clone o repositório
+2. Instale as dependências:
+```bash
+   pip install -r requirements.txt
+```
+3. Rode o sistema:
+```bash
+   streamlit run app.py
+```
 
 ## 📝 Sobre
 
