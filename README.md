@@ -1,55 +1,57 @@
 # 💰 Controle Financeiro para Pequenos Negócios
 
-> Sistema simples de controle de entradas, saídas e relatórios automáticos, 
-> pensado para pequenos negócios que ainda controlam finanças em caderno ou planilha solta.
+Sistema web simples para registrar entradas e saídas e acompanhar o resultado do mês, pensado para pequenos negócios que ainda controlam o dinheiro em caderno ou planilha solta.
+
+🌐 **[Acessar a demo online](https://controle-financeiro-pequenos-negocios-jmxwjl9cghxhgink8xicev.streamlit.app/)**
+
+![Tela principal do sistema](docs/prints/tela-principal.png)
 
 ## 🎯 O problema
 
-Muitos pequenos negócios não têm visão clara de quanto realmente sobra 
-no fim do mês. O controle manual (caderno, planilha solta) dificulta 
-identificar onde está o lucro e onde está o prejuízo.
+Muitos pequenos negócios não sabem quanto realmente sobra no fim do mês. O controle manual dificulta ver onde está o lucro e onde está o prejuízo.
 
-## ✅ O que o sistema faz (ou vai fazer)
+## ✅ Funcionalidades
 
-- [ ] Cadastro de entradas e saídas
-- [ ] Categorização de lançamentos
-- [ ] Relatório mensal automático (gráfico)
-- [ ] Resumo de lucro/prejuízo por categoria
-- [ ] Exportação em PDF
+- Cadastro de entradas e saídas, com descrição, valor e categoria
+- Exclusão de lançamentos pela interface
+- Resumo do mês: entradas, saídas e saldo
+- Filtro por mês e ano
+- Gráfico de gastos por categoria
 
 ## 🛠️ Tecnologias
 
 - Python
-- SQLite
-- Pandas
-- Matplotlib / Streamlit (interface)
+- SQLite (banco de dados)
+- Streamlit (interface web)
+- Matplotlib (gráficos)
 
-## 🚧 Status
+## 🚀 Como rodar localmente
 
-Projeto em construção — acompanhe o progresso nos commits.
-
-## 📌 Como rodar
-
-## 🌐 Acesse online
-
-O sistema está no ar e pode ser acessado sem instalar nada:
-
-👉 [Acessar o sistema](https://controle-financeiro-pequenos-negocios-jmxwjl9cghxhgink8xicev.streamlit.app/)
-
-## 📌 Como rodar localmente
-
-1. Clone o repositório
+1. Clone o repositório:
+   ```bash
+   git clone https://github.com/viniciusmarques850-lgtm/controle-financeiro-pequenos-negocios.git
+   cd controle-financeiro-pequenos-negocios
+   ```
 2. Instale as dependências:
-```bash
+   ```bash
    pip install -r requirements.txt
-```
+   ```
 3. Rode o sistema:
-```bash
+   ```bash
    streamlit run app.py
-```
+   ```
+
+## ⚠️ Sobre a demo online
+
+A demo é pública e serve para testar. Não insira dados reais, e os dados cadastrados podem ser perdidos quando o aplicativo reinicia.
+
+## 🗺️ Próximos passos
+
+- [ ] Padronizar as categorias (hoje "Fixo" e "fixo" são tratadas como diferentes)
+- [ ] Exportar o resumo do mês em CSV ou PDF
+- [ ] Validar campos e valores
+- [ ] Adicionar testes
 
 ## 📝 Sobre
 
-Projeto desenvolvido durante as férias para praticar Python aplicado 
-a um problema real: dar visibilidade financeira pra quem toca um 
-pequeno negócio sem sistema.
+Projeto desenvolvido por [Vinicius Marques](https://www.linkedin.com/in/vinicius-marques2) para praticar Python aplicado a um problema real, durante as férias da faculdade.
